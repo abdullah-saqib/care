@@ -37,6 +37,10 @@ body {
     font-weight: bold;
 }
 
+.badge.closed {
+    background: #888;
+}
+
 .content {
     padding: 0 16px;
     flex: 1;
@@ -71,4 +75,10 @@ body {
     text-transform: uppercase;
     font-size: 14px;
     border-radius: 30px;
+}
+
+.btn.waitlist {
+    background: #e0e0e0;
+    color: #333;
+    text-transform: none;
 }

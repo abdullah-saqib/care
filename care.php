@@ -1,4 +1,9 @@
 <link rel="stylesheet" href="style.css">
+<head>
+    <meta charset="UTF-8">
+    <title>Therapists</title>
+    <link rel="stylesheet" href="care.css?v=3">
+</head>
 <?php
 $therapists = [
     [
@@ -20,7 +25,7 @@ $therapists = [
         'pronouns' => 'She/Her/Hers',
         'bio' => 'Olivia Bennett is a therapist specializing in client-centered therapy for neurodivergent individuals...',
         'image' => 'https://placehold.co/320x380?text=Olivia',
-        'accepting' => true
+        'accepting' => false
     ],
     [
         'name' => 'Megan Foster, LPC (Ohio), Therapist',
@@ -46,13 +51,25 @@ $therapists = [
  foreach($therapists as $therapist){?>
     <div class="card">
         <img src="<?php echo $therapist['image'] ?>">
-        <div class="badge">Accepting New Clients</div>
+         <?php if($therapist['accepting']){
+         echo '<div class="badge"> Accepting New Clients</div>';
+        }else {
+            echo '<div class="badge closed"> Not Accepting New Clients</div>';
+        } ?>
         <div class="content">
             <h3><?php echo $therapist['name'] ?></h3>
-            <p><strong><em><?php echo $therapist['pronouns'] ?></em></strong></p>
+            <?php
+            if($therapist['pronouns']){     
+                echo '<p><strong><em>' . $therapist['pronouns'] . '</em></strong></p>';
+            }?>
             <p><?php echo $therapist['bio'] ?><a href="#">(Read More)</a></p>
         </div>
-        <a href="#" class="btn">Schedule Now</a>
+        <?php
+        if($therapist['accepting']){
+            echo '<a href="#" class="btn">Schedule Now</a>';
+        }else{
+            echo '<a href="#" class="btn waitlist">', $therapist['name'] . ' ' . 'Waitlist' , '</a>';
+         }?>
     </div>
  <?php } ?>
 </div>
