@@ -68,8 +68,7 @@ $therapists = [
         if($therapist['accepting']){
             echo '<a href="#" class="btn">Schedule Now</a>';
         }else{
-            echo '<a href="#" class="btn waitlist">', $therapist['name'] . ' ' . 'Waitlist' , '</a>';
-         }?>
+        echo '<a href="#" class="btn waitlist">' . (strlen($therapist['name']) > 10 ? '' : '123') . ' Waitlist</a>';         }?>
     </div>
  <?php } ?>
 </div>
